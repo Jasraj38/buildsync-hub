@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuildSync Hub</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      color: #1e293b;
+    }
+    header {
+      background: #0f172a;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 span {
+      color: #f97316;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+    }
+    .hero {
+      padding: 70px 40px;
+      background: linear-gradient(to right, #fff7ed, #fed7aa);
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+    .hero p {
+      font-size: 18px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .form-section {
+      background: #0f172a;
+      color: white;
+      padding: 50px 40px;
+    }
+    form {
+      max-width: 500px;
+      margin: auto;
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 12px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #f97316;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .message {
+      margin-top: 15px;
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    footer {
+      text-align: center;
+      background: #020617;
+      color: white;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>BuildSync <span>Hub</span></h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#signup">Sign Up</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Construction Project Management Portal</h2>
+    <p>
+      BuildSync Hub helps construction teams manage projects, documents,
+      vendors, clients, costs, and submissions in one professional platform.
+    </p>
+  </section>
+
+  <section class="cards" id="features">
+    <div class="card">
+      <h3>Project Tracking</h3>
+      <p>Track project progress, deadlines, and status.</p>
+    </div>
+    <div class="card">
+      <h3>Document Management</h3>
+      <p>Store contracts, drawings, permits, and reports.</p>
+    </div>
+    <div class="card">
+      <h3>Client Submissions</h3>
+      <p>Allow users to submit forms and documents.</p>
+    </div>
+    <div class="card">
+      <h3>Power BI Insights</h3>
+      <p>Analyze project cost, schedule, and performance.</p>
+    </div>
+  </section>
+
+  <section class="form-section" id="signup">
+    <h2 style="text-align:center;">User Sign Up</h2>
+    <form onsubmit="createAccount(event)">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="password" id="password" placeholder="Create Password" required />
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+      <button type="submit">Send Verification Code</button>
+      <div class="message" id="message"></div>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2026 BuildSync Hub | Admin: jasraj.dangi@mnsu.edu</p>
+  </footer>
+
+  <script>
+    const adminEmail = "jasraj.dangi@mnsu.edu";
+
+    function createAccount(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const message = document.getElementById("message");
+
+      if (password !== confirmPassword) {
+        message.innerHTML = "Password and confirm password do not match.";
+        return;
+      }
+
+      if (password.length < 6) {
+        message.innerHTML = "Password must be at least 6 characters.";
+        return;
+      }
+
+      const code = Math.floor(100000 + Math.random() * 900000);
+
+      message.innerHTML =
+        "Hello " + name + ", your verification code is: <b>" + code +
+        "</b><br>This code would be sent to " + email +
+        " and admin " + adminEmail + " in a real full-stack website.";
+    }
+  </script>
+
+</body>
+</html>
